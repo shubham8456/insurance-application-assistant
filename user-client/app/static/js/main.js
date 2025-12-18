@@ -12,6 +12,20 @@ function clearToken() {
   localStorage.removeItem("access_token");
 }
 
+function setUserInfo(user) {
+  localStorage.setItem("user_id", String(user.id));
+  localStorage.setItem("user_name", user.full_name || user.email || "");
+}
+
+function getUserId() {
+  const v = localStorage.getItem("user_id");
+  return v ? parseInt(v, 10) : null;
+}
+
+function getUserName() {
+  return localStorage.getItem("user_name") || "";
+}
+
 // Helper for authorized fetch
 async function apiFetch(path, options = {}) {
   const token = getToken();
@@ -59,6 +73,13 @@ function initLoginPage() {
     }
     const data = await resp.json();
     setToken(data.access_token);
+    
+    const meResp = await apiFetch("/users/me");
+    if (meResp && meResp.ok) {
+      const me = await meResp.json();
+      setUserInfo(me);
+    }
+
     window.location.href = "/static/index.html";
   });
 }
@@ -91,6 +112,12 @@ function initRegisterPage() {
 function initDashboardPage() {
   const logoutBtn = document.getElementById("logout-btn");
   const newAppBtn = document.getElementById("new-app-btn");
+  const greeting = document.getElementById("greeting");
+
+  if (greeting) {
+    const name = getUserName();
+    if (name) greeting.textContent = `Hello, ${name}`;
+  }
 
   logoutBtn.addEventListener("click", () => {
     clearToken();
@@ -145,6 +172,12 @@ async function loadApplications() {
 function initApplicationFormPage() {
   const urlParams = new URLSearchParams(window.location.search);
   const appId = urlParams.get("id");
+  const greeting = document.getElementById("greeting");
+
+  if (greeting) {
+    const name = getUserName();
+    if (name) greeting.textContent = `Hello, ${name}`;
+  }
 
   const backBtn = document.getElementById("back-dashboard-btn");
   backBtn.addEventListener("click", () => {

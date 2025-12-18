@@ -39,12 +39,22 @@ document.addEventListener("DOMContentLoaded", () => {
     const appId = document.getElementById("application-id").value;
     if (!appId) return;
 
+    const userId = getUserId();
+    if (!userId) {
+      appendMessage("You are not logged in.", "assistant");
+      return;
+    }
+
     appendMessage(text, "user");
     chatInput.value = "";
 
     const resp = await apiFetch("/assistant/message", {
       method: "POST",
-      body: JSON.stringify({ application_id: parseInt(appId, 10), message: text }),
+      body: JSON.stringify({
+        application_id: parseInt(appId, 10),
+        // user_id: userId,
+        message: text
+      }),
     });
     if (!resp || !resp.ok) {
       appendMessage("Sorry, something went wrong.", "assistant");

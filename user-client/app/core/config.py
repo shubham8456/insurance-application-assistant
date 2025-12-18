@@ -11,9 +11,9 @@ class Settings(BaseSettings):
     smart_assistant_host: str = "smart-assistant"
     smart_assistant_port: int = 8100
 
-    jwt_secret_key: str = "CHANGE_ME"
+    jwt_secret_key: str = "SUPER_SECRET_KEY"
     jwt_algorithm: str = "HS256"
-    jwt_access_token_expires_minutes: int = 60 * 24
+    jwt_access_token_expires_minutes: int = 30
 
     model_config = SettingsConfigDict(env_prefix="USER_CLIENT_", env_file=".env", extra="ignore")
 
