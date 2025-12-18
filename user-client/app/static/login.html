@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login - Insurance Assistant</title>
+  <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body class="auth-body">
+  <main class="auth-container">
+    <h1>Login</h1>
+    <form id="login-form" class="auth-form">
+      <label>Email
+        <input type="email" id="login-email" required>
+      </label>
+      <label>Password
+        <input type="password" id="login-password" required>
+      </label>
+      <button type="submit" class="btn-primary">Login</button>
+    </form>
+    <p>No account? <a href="/static/register.html">Register</a></p>
+    <p id="login-error" class="error-text"></p>
+  </main>
+  <script src="/static/js/main.js"></script>
+</body>
+</html>

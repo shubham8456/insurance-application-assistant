@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Insurance Application</title>
+  <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+<header class="top-bar">
+  <h1>Insurance Application</h1>
+  <button id="back-dashboard-btn" class="btn-secondary">Back</button>
+</header>
+
+<main class="container form-chat-layout">
+  <section class="form-panel">
+    <h2>Application Form</h2>
+    <form id="application-form">
+      <input type="hidden" id="application-id">
+
+      <label>Insurance Type
+        <select id="insurance-type">
+          <option value="term">Term</option>
+          <option value="health">Health</option>
+        </select>
+      </label>
+
+      <label>Applicant Name
+        <input type="text" id="applicant-name">
+      </label>
+
+      <label>Applicant Email
+        <input type="email" id="applicant-email">
+      </label>
+
+      <label>Age
+        <input type="number" id="age" min="18">
+      </label>
+
+      <hr>
+
+      <fieldset id="term-fields">
+        <legend>Term Insurance</legend>
+        <label>Annual Income (INR)
+          <input type="number" id="annual-income" min="0">
+        </label>
+        <label>Smoker
+          <select id="smoker">
+            <option value="">Select</option>
+            <option value="true">Yes</option>
+            <option value="false">No</option>
+          </select>
+        </label>
+        <label>Sum Assured (INR)
+          <input type="number" id="sum-assured" min="0">
+        </label>
+        <label>Policy Term (years)
+          <input type="number" id="policy-term" min="1">
+        </label>
+      </fieldset>
+
+      <fieldset id="health-fields">
+        <legend>Health Insurance</legend>
+        <label>Coverage Members (comma-separated: self, spouse, children, parents)
+          <input type="text" id="coverage-members">
+        </label>
+        <label>Member Ages (JSON: {"self":30,"spouse":28})
+          <input type="text" id="member-ages">
+        </label>
+        <label>Pre-existing Conditions (comma-separated)
+          <input type="text" id="pre-existing-conditions">
+        </label>
+        <label>Sum Insured (INR)
+          <input type="number" id="sum-insured" min="0">
+        </label>
+        <label>Room Rent Limit
+          <select id="room-rent-limit">
+            <option value="">Select</option>
+            <option value="any">Any</option>
+            <option value="single">Single</option>
+            <option value="no_limit">No limit</option>
+          </select>
+        </label>
+      </fieldset>
+
+      <hr>
+
+      <label>Nominee Name
+        <input type="text" id="nominee-name">
+      </label>
+
+      <label>Nominee Relationship
+        <input type="text" id="nominee-relationship">
+      </label>
+
+      <div class="form-actions">
+        <button type="button" id="save-form-btn" class="btn-primary">Save / Submit</button>
+      </div>
+    </form>
+    <p id="form-status" class="status-text"></p>
+  </section>
+
+  <section class="chat-panel">
+    <button id="chat-toggle-btn" class="chat-toggle-btn">Chat</button>
+
+    <div id="chat-container" class="chat-container hidden">
+      <div class="chat-header">
+        <span>Smart Assistant</span>
+        <button id="chat-close-btn" class="chat-close-btn">&times;</button>
+      </div>
+      <div id="chat-messages" class="chat-messages">
+        <!-- messages -->
+      </div>
+      <div class="chat-input">
+        <textarea id="chat-input-text" rows="2" placeholder="Type your message..."></textarea>
+        <button id="chat-send-btn" class="btn-primary">Send</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="/static/js/main.js"></script>
+<script src="/static/js/chat.js"></script>
+</body>
+</html>

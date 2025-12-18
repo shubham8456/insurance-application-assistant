@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Insurance Dashboard</title>
+  <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+  <header class="top-bar">
+    <h1>Insurance Applications</h1>
+    <button id="logout-btn" class="btn-secondary">Logout</button>
+  </header>
+
+  <main class="container">
+    <section class="toolbar">
+      <button id="new-app-btn" class="btn-primary">New Application</button>
+    </section>
+
+    <section>
+      <h2>Your Applications</h2>
+      <table class="table" id="applications-table">
+        <thead>
+        <tr>
+          <th>ID</th>
+          <th>Type</th>
+          <th>Status</th>
+          <th>Created</th>
+          <th>Action</th>
+        </tr>
+        </thead>
+        <tbody id="applications-body">
+        <!-- populated by JS -->
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="/static/js/main.js"></script>
+</body>
+</html>

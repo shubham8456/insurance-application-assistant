@@ -1,0 +1,18 @@
+[tool.poetry]
+name = "insurance-assistant-monorepo"
+version = "0.1.0"
+description = "Monorepo for insurance form-filling assistant (user-client + smart-assistant)"
+authors = ["Your Name <you@example.com>"]
+packages = []
+
+[tool.poetry.dependencies]
+python = "^3.14"
+
+[tool.poetry.group.dev.dependencies]
+black = "^24.0.0"
+isort = "^5.13.0"
+mypy = "^1.13.0"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"

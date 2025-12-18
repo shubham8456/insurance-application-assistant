@@ -1,0 +1,31 @@
+[tool.poetry]
+name = "user-client"
+version = "0.1.0"
+description = "User-facing backend for insurance application"
+authors = ["Shubham Rawat <shubham8456@gmail.com>"]
+package-mode = false
+
+[tool.poetry.dependencies]
+python = "^3.14"
+fastapi = "^0.115.0"
+uvicorn = "^0.32.0"
+pydantic = { version = "^2.8.0", extras = ["email"] }
+pydantic-settings = "^2.3.0"
+SQLAlchemy = "^2.0.36"
+aiosqlite = "^0.20.0"
+alembic = "^1.13.3"
+httpx = "^0.27.0"
+passlib = "^1.7.4"
+python-multipart = "^0.0.9"
+bcrypt = "^4.2.0"
+jinja2 = "^3.1.4"
+PyJWT = "^2.9.0"
+
+[tool.poetry.group.dev.dependencies]
+black = "^24.0.0"
+isort = "^5.13.0"
+mypy = "^1.13.0"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
